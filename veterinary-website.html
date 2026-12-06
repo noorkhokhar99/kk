@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VetCare Pro | Veterinary & Livestock Doctor</title>
+<meta name="description" content="Professional veterinary and livestock care. Book a doctor on WhatsApp: +92 335 2295911">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#06281f;
+  --green-800:#0a3d2f;
+  --green-700:#0f5640;
+  --green-500:#16a06b;
+  --green-300:#5fd3a0;
+  --gold:#d4a845;
+  --gold-light:#f3d68a;
+  --cream:#f8f6ef;
+  --white:#ffffff;
+  --text:#1d2b26;
+  --muted:#5d6b66;
+  --wa:#25D366;
+  --shadow:0 20px 50px rgba(6,40,31,.15);
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img,svg{display:block}
+.container{width:min(1200px,92%);margin:auto}
+
+/* Preloader */
+#preloader{position:fixed;inset:0;background:var(--green-900);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;z-index:9999;transition:opacity .6s,visibility .6s}
+#preloader.hide{opacity:0;visibility:hidden}
+.loader-ring{width:70px;height:70px;border:4px solid rgba(212,168,69,.2);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+#preloader p{color:var(--gold-light);letter-spacing:4px;font-size:.85rem;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Navbar */
+header{position:fixed;top:0;left:0;width:100%;z-index:100;transition:.4s}
+header.scrolled{background:rgba(6,40,31,.95);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;transition:.4s}
+header.scrolled nav{padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;color:var(--white);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700}
+.logo-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:grid;place-items:center;box-shadow:0 6px 18px rgba(212,168,69,.4)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.85);font-weight:500;font-size:.95rem;position:relative;transition:.3s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:.3s}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;padding:10px 20px;border-radius:50px;font-weight:600;font-size:.9rem;transition:.3s;box-shadow:0 6px 20px rgba(37,211,102,.35)}
+.nav-cta:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(37,211,102,.5)}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:6px}
+.menu-btn span{width:28px;height:3px;background:var(--white);border-radius:3px;transition:.3s}
+.menu-btn.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+/* Hero */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;background:radial-gradient(circle at 80% 20%,#13654b 0%,transparent 45%),radial-gradient(circle at 10% 90%,#0f5640 0%,transparent 40%),linear-gradient(135deg,var(--green-900),var(--green-800));overflow:hidden;padding:130px 0 80px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:float 12s ease-in-out infinite}
+.blob.b1{width:380px;height:380px;background:var(--gold);top:-100px;right:-80px}
+.blob.b2{width:300px;height:300px;background:var(--green-300);bottom:-80px;left:-60px;animation-delay:-4s}
+.paw{position:absolute;opacity:.07;animation:drift 18s linear infinite}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,40px) scale(1.1)}}
+@keyframes drift{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-120vh) rotate(360deg)}}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,168,69,.15);border:1px solid rgba(212,168,69,.4);color:var(--gold-light);padding:8px 18px;border-radius:50px;font-size:.85rem;font-weight:500;margin-bottom:24px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--wa);animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.2}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);color:var(--white);line-height:1.15;margin-bottom:22px}
+.hero h1 .gold{background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero p.lead{color:rgba(255,255,255,.78);font-size:1.1rem;max-width:540px;margin-bottom:36px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:50px;font-weight:600;font-size:1rem;transition:.35s;border:none;cursor:pointer;font-family:inherit}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 30px rgba(37,211,102,.4)}
+.btn-wa:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 40px rgba(37,211,102,.55)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--green-900);box-shadow:0 10px 30px rgba(212,168,69,.35)}
+.btn-gold:hover{transform:translateY(-4px) scale(1.03)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-light)}
+.hero-features{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+.hf{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:.92rem}
+.hf-ic{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--gold)}
+
+.hero-visual{position:relative;display:flex;justify-content:center}
+.circle-main{width:min(420px,80vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;position:relative;animation:float 8s ease-in-out infinite}
+.circle-main::before{content:'';position:absolute;inset:-18px;border-radius:50%;border:2px dashed rgba(212,168,69,.35);animation:spin 30s linear infinite}
+.circle-inner{width:72%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--gold),#b8862b);display:grid;place-items:center;box-shadow:0 30px 70px rgba(0,0,0,.35),inset 0 -10px 30px rgba(0,0,0,.15)}
+.float-card{position:absolute;background:rgba(255,255,255,.95);border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);animation:float 6s ease-in-out infinite}
+.float-card .fc-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:1.3rem}
+.float-card b{display:block;font-size:.9rem;color:var(--green-900)}
+.float-card small{color:var(--muted);font-size:.75rem}
+.fc1{top:6%;left:-4%}
+.fc2{bottom:10%;right:-6%;animation-delay:-2s}
+.fc3{bottom:-2%;left:4%;animation-delay:-4s}
+
+/* Section common */
+section{padding:110px 0;position:relative}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 64px}
+.sec-tag{display:inline-block;color:var(--green-500);font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
+.sec-head h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.9rem);color:var(--green-900);line-height:1.2;margin-bottom:16px}
+.sec-head p{color:var(--muted)}
+.divider{width:70px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--green-500));margin:18px auto 0}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.service{background:var(--white);border-radius:var(--radius);padding:36px 28px;position:relative;overflow:hidden;transition:.45s;box-shadow:0 6px 24px rgba(6,40,31,.06);border:1px solid rgba(15,86,64,.06)}
+.service::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,var(--green-800),var(--green-700));opacity:0;transition:.45s;z-index:0}
+.service>*{position:relative;z-index:1}
+.service:hover{transform:translateY(-12px);box-shadow:var(--shadow)}
+.service:hover::before{opacity:1}
+.service:hover h3,.service:hover p{color:#fff}
+.service:hover .s-ic{background:var(--gold);transform:rotateY(360deg)}
+.s-ic{width:70px;height:70px;border-radius:18px;background:linear-gradient(135deg,#e6f6ee,#d2efe1);display:grid;place-items:center;font-size:2rem;margin-bottom:22px;transition:.7s}
+.service h3{font-size:1.2rem;color:var(--green-900);margin-bottom:10px;transition:.3s}
+.service p{color:var(--muted);font-size:.93rem;transition:.3s;margin-bottom:18px}
+.s-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:600;font-size:.9rem}
+.s-link:hover{gap:12px}
+
+/* Animals strip */
+.animals{background:var(--green-900);padding:60px 0;overflow:hidden}
+.marquee{display:flex;gap:60px;animation:marquee 25s linear infinite;width:max-content}
+.marquee div{display:flex;align-items:center;gap:14px;color:#fff;font-size:1.3rem;font-family:'Playfair Display',serif;white-space:nowrap}
+.marquee span.e{font-size:2.2rem}
+.marquee .star{color:var(--gold)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Why us */
+.why{background:var(--white)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.why-visual{position:relative;border-radius:30px;background:linear-gradient(150deg,var(--green-800),var(--green-700));aspect-ratio:1/1.05;display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
+.why-visual::after{content:'';position:absolute;width:140%;height:140%;background:conic-gradient(from 0deg,transparent,rgba(212,168,69,.25),transparent 30%);animation:spin 8s linear infinite}
+.why-visual .big{font-size:9rem;position:relative;z-index:2;filter:drop-shadow(0 20px 30px rgba(0,0,0,.3));animation:float 6s ease-in-out infinite}
+.exp-badge{position:absolute;z-index:3;bottom:26px;left:26px;background:var(--gold);color:var(--green-900);padding:16px 22px;border-radius:16px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.exp-badge small{display:block;font-weight:500;font-size:.8rem}
+.why-list{display:grid;gap:22px;margin-top:30px}
+.why-item{display:flex;gap:18px;padding:20px;border-radius:16px;transition:.35s;border:1px solid transparent}
+.why-item:hover{background:var(--cream);border-color:rgba(212,168,69,.35);transform:translateX(8px)}
+.wi-ic{flex-shrink:0;width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--green-500),var(--green-700));color:#fff;display:grid;place-items:center;font-size:1.5rem}
+.why-item h4{color:var(--green-900);font-size:1.08rem;margin-bottom:4px}
+.why-item p{color:var(--muted);font-size:.92rem}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.step{text-align:center;padding:30px 20px;position:relative}
+.step-num{width:84px;height:84px;margin:0 auto 20px;border-radius:50%;background:var(--white);border:3px solid var(--gold);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--green-800);box-shadow:0 10px 30px rgba(212,168,69,.25);transition:.4s}
+.step:hover .step-num{background:var(--gold);color:#fff;transform:scale(1.1) rotate(10deg)}
+.step h4{color:var(--green-900);margin-bottom:6px}
+.step p{color:var(--muted);font-size:.9rem}
+
+/* Booking */
+.booking{background:linear-gradient(135deg,var(--green-900),var(--green-700));overflow:hidden}
+.booking .sec-head h2{color:#fff}
+.booking .sec-head p{color:rgba(255,255,255,.75)}
+.booking .sec-tag{color:var(--gold-light)}
+.book-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:stretch}
+.book-info{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:40px;color:#fff;backdrop-filter:blur(10px)}
+.book-info h3{font-family:'Playfair Display',serif;font-size:1.7rem;margin-bottom:14px}
+.book-info p{color:rgba(255,255,255,.75);margin-bottom:28px}
+.ci{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.ci-ic{width:50px;height:50px;border-radius:14px;background:rgba(212,168,69,.18);display:grid;place-items:center;color:var(--gold);font-size:1.3rem;flex-shrink:0}
+.ci small{color:rgba(255,255,255,.6);display:block;font-size:.8rem}
+.ci b{font-size:1.05rem}
+.wa-big{margin-top:14px;width:100%;justify-content:center}
+form.book-form{background:var(--white);border-radius:24px;padding:40px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fg{display:flex;flex-direction:column;gap:7px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:.85rem;font-weight:600;color:var(--green-900)}
+.fg input,.fg select,.fg textarea{font-family:inherit;font-size:.95rem;padding:14px 16px;border-radius:12px;border:2px solid #e3e9e6;background:#fafcfb;transition:.3s;color:var(--text);width:100%}
+.fg textarea{resize:vertical;min-height:100px}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--green-500);background:#fff;box-shadow:0 0 0 4px rgba(22,160,107,.12)}
+.fg .err{color:#d64545;font-size:.78rem;display:none}
+.fg.invalid input,.fg.invalid select{border-color:#d64545}
+.fg.invalid .err{display:block}
+.submit-btn{grid-column:1/-1;justify-content:center;width:100%;margin-top:6px;font-size:1.05rem}
+.form-note{grid-column:1/-1;text-align:center;font-size:.82rem;color:var(--muted)}
+
+/* FAQ */
+.faq-list{max-width:820px;margin:auto;display:grid;gap:16px}
+.faq{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(6,40,31,.06)}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:22px 26px;font-family:inherit;font-size:1.02rem;font-weight:600;color:var(--green-900);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:12px}
+.faq-q .pm{width:32px;height:32px;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--gold);font-size:1.3rem;transition:.35s;flex-shrink:0}
+.faq.open .pm{transform:rotate(45deg);background:var(--gold);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 26px 22px;color:var(--muted)}
+
+/* CTA */
+.cta{padding:90px 0}
+.cta-box{background:linear-gradient(120deg,var(--gold),var(--gold-light));border-radius:30px;padding:60px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:0 25px 60px rgba(212,168,69,.35)}
+.cta-box::before{content:'🐾';position:absolute;font-size:14rem;right:-30px;top:-60px;opacity:.12;transform:rotate(-20deg)}
+.cta-box h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--green-900);line-height:1.2}
+.cta-box p{color:var(--green-800);margin-top:8px}
+
+/* Footer */
+footer{background:var(--green-900);color:rgba(255,255,255,.7);padding:70px 0 26px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:46px}
+footer h5{color:#fff;font-size:1.1rem;margin-bottom:20px;position:relative;padding-bottom:10px}
+footer h5::after{content:'';position:absolute;left:0;bottom:0;width:36px;height:3px;background:var(--gold);border-radius:3px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer ul a{transition:.3s;font-size:.92rem}
+footer ul a:hover{color:var(--gold-light);padding-left:6px}
+.foot-about p{margin:18px 0;font-size:.92rem}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;text-align:center;font-size:.85rem}
+
+/* Floating WhatsApp */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:200;display:flex;align-items:center;gap:12px}
+.wa-tip{background:#fff;color:var(--green-900);padding:10px 16px;border-radius:12px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow);opacity:0;transform:translateX(15px);transition:.35s;pointer-events:none;white-space:nowrap}
+.wa-float:hover .wa-tip,.wa-tip.show{opacity:1;transform:translateX(0)}
+.wa-btn{width:64px;height:64px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.5);position:relative;transition:.3s}
+.wa-btn:hover{transform:scale(1.1)}
+.wa-btn::before,.wa-btn::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--wa);z-index:-1;animation:pulse 2s ease-out infinite}
+.wa-btn::after{animation-delay:1s}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.9);opacity:0}}
+.to-top{position:fixed;bottom:104px;right:36px;width:46px;height:46px;border-radius:50%;background:var(--green-800);color:var(--gold);border:none;cursor:pointer;display:grid;place-items:center;font-size:1.2rem;box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:.35s;z-index:199}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--gold);color:var(--green-900)}
+
+/* Toast */
+.toast{position:fixed;top:24px;left:50%;transform:translate(-50%,-150%);background:var(--green-800);color:#fff;padding:16px 26px;border-radius:14px;box-shadow:var(--shadow);z-index:500;transition:.5s cubic-bezier(.2,1.4,.4,1);display:flex;gap:10px;align-items:center;border-left:4px solid var(--gold)}
+.toast.show{transform:translate(-50%,0)}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.left{transform:translateX(-60px)}
+.reveal.right{transform:translateX(60px)}
+.reveal.zoom{transform:scale(.85)}
+.reveal.active{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* Responsive */
+@media(max-width:980px){
+  .hero-grid,.why-grid,.book-wrap{grid-template-columns:1fr}
+  .hero-visual{margin-top:30px}
+  .steps{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:min(300px,80%);background:var(--green-900);flex-direction:column;padding:100px 36px;gap:26px;transition:.45s;box-shadow:-10px 0 40px rgba(0,0,0,.4)}
+  .nav-links.open{right:0}
+  .menu-btn{display:flex;z-index:101}
+  .nav-cta{display:none}
+}
+@media(max-width:600px){
+  section{padding:80px 0}
+  .form-grid{grid-template-columns:1fr}
+  .steps,.foot-grid{grid-template-columns:1fr}
+  .cta-box,.book-info,form.book-form{padding:30px 22px}
+  .fc1{left:0}.fc2{right:0}
+  .wa-float{bottom:20px;right:20px}
+  .to-top{right:28px;bottom:94px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader"><div class="loader-ring"></div><p>VetCare Pro</p></div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ <span id="toastMsg">Opening WhatsApp…</span></div>
+
+<!-- Header -->
+<header id="header">
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#06281f"><path d="M12 13c-2.8 0-6 2.6-6 5.4C6 20 7.2 21 8.7 21c1.4 0 2.2-.8 3.3-.8s1.9.8 3.3.8c1.5 0 2.7-1 2.7-2.6C18 15.6 14.8 13 12 13zM6.2 11.6c1.1-.4 1.5-2 .9-3.5S5.1 5.7 4 6.1s-1.5 2-.9 3.5 2 2.4 3.1 2zM9.5 8.4c1.3-.2 2-1.8 1.8-3.5S9.8 2 8.5 2.2s-2 1.8-1.8 3.5S8.2 8.6 9.5 8.4zm5 0c1.3.2 2.6-1.1 2.8-2.7s-.5-3.2-1.8-3.5-2.6 1.1-2.8 2.8.5 3.2 1.8 3.4zm6.4-2.3c-1.1-.4-2.5.5-3.1 2s-.2 3.1.9 3.5 2.5-.5 3.1-2 .2-3.1-.9-3.5z"/></svg>
+        </div>
+        Vet<span>Care</span> Pro
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="https://wa.me/923352295911" target="_blank" rel="noopener" class="nav-cta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.5 0 .2 5.3.2 11.8c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.3-8.4z"/></svg>
+        Book on WhatsApp
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div id="paws"></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="badge reveal"><span class="dot"></span> Available for Bookings Now</div>
+      <h1 class="reveal d1">Expert Care for Your <span class="gold">Pets & Livestock</span></h1>
+      <p class="lead reveal d2">Professional veterinary treatment for cows, buffaloes, goats, sheep, poultry and pets. Clinic visits and farm visits — book your doctor instantly on WhatsApp.</p>
+      <div class="hero-btns reveal d3">
+        <a href="#booking" class="btn btn-gold">📅 Book Appointment</a>
+        <a href="https://wa.me/923352295911?text=Assalam%20o%20Alaikum%20Doctor%2C%20I%20need%20veterinary%20help." target="_blank" rel="noopener" class="btn btn-wa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.5 0 .2 5.3.2 11.8c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.3-8.4z"/></svg>
+          WhatsApp Now
+        </a>
+      </div>
+      <div class="hero-features reveal d4">
+        <div class="hf"><div class="hf-ic">🚜</div>Farm Visits</div>
+        <div class="hf"><div class="hf-ic">💉</div>Vaccination</div>
+        <div class="hf"><div class="hf-ic">🚑</div>Emergency Calls</div>
+      </div>
+    </div>
+    <div class="hero-visual reveal zoom d2">
+      <div class="circle-main">
+        <div class="circle-inner"><span style="font-size:clamp(6rem,14vw,9rem)">🐄</span></div>
+      </div>
+      <div class="float-card fc1"><div class="fc-ic" style="background:#e6f6ee">🩺</div><div><b>Full Checkup</b><small>Pets & livestock</small></div></div>
+      <div class="float-card fc2"><div class="fc-ic" style="background:#fdf3dc">🐐</div><div><b>Goat & Sheep</b><small>Expert treatment</small></div></div>
+      <div class="float-card fc3"><div class="fc-ic" style="background:#e3f9ea">💬</div><div><b>+92 335 2295911</b><small>WhatsApp booking</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Animal marquee -->
+<div class="animals">
+  <div class="marquee" id="marquee">
+    <div><span class="e">🐄</span>Cows <span class="star">✦</span></div>
+    <div><span class="e">🐃</span>Buffaloes <span class="star">✦</span></div>
+    <div><span class="e">🐐</span>Goats <span class="star">✦</span></div>
+    <div><span class="e">🐑</span>Sheep <span class="star">✦</span></div>
+    <div><span class="e">🐔</span>Poultry <span class="star">✦</span></div>
+    <div><span class="e">🐎</span>Horses <span class="star">✦</span></div>
+    <div><span class="e">🐕</span>Dogs <span class="star">✦</span></div>
+    <div><span class="e">🐈</span>Cats <span class="star">✦</span></div>
+    <div><span class="e">🦜</span>Birds <span class="star">✦</span></div>
+  </div>
+</div>
+
+<!-- Services -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Our Services</span>
+      <h2>Complete Veterinary & Livestock Care</h2>
+      <p>From routine checkups to emergency treatment — care for every animal on your farm and in your home.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service reveal d1"><div class="s-ic">🐄</div><h3>Livestock Treatment</h3><p>Diagnosis and treatment for cows, buffaloes, goats and sheep — fever, infections, digestive problems and more.</p><a href="#booking" class="s-link" data-service="Livestock Treatment">Book now →</a></div>
+      <div class="service reveal d2"><div class="s-ic">💉</div><h3>Vaccination</h3><p>Timely vaccination for FMD, HS, LSD, PPR and other diseases to keep your herd protected.</p><a href="#booking" class="s-link" data-service="Vaccination">Book now →</a></div>
+      <div class="service reveal d3"><div class="s-ic">🚜</div><h3>Farm Visits</h3><p>The doctor comes to your farm or home for checkups, treatment and herd health inspections.</p><a href="#booking" class="s-link" data-service="Farm Visit">Book now →</a></div>
+      <div class="service reveal d1"><div class="s-ic">🧬</div><h3>Artificial Insemination</h3><p>AI services and breeding guidance to improve milk yield and the quality of your herd.</p><a href="#booking" class="s-link" data-service="Artificial Insemination">Book now →</a></div>
+      <div class="service reveal d2"><div class="s-ic">🤰</div><h3>Pregnancy & Delivery</h3><p>Pregnancy diagnosis, calving and kidding assistance, and post-delivery care for mother and young.</p><a href="#booking" class="s-link" data-service="Pregnancy & Delivery">Book now →</a></div>
+      <div class="service reveal d3"><div class="s-ic">🪱</div><h3>Deworming</h3><p>Regular deworming schedules to keep animals healthy, growing well and productive.</p><a href="#booking" class="s-link" data-service="Deworming">Book now →</a></div>
+      <div class="service reveal d1"><div class="s-ic">🐕</div><h3>Pet Care</h3><p>Checkups, vaccination, skin treatment and general care for dogs, cats and birds.</p><a href="#booking" class="s-link" data-service="Pet Care">Book now →</a></div>
+      <div class="service reveal d2"><div class="s-ic">🐔</div><h3>Poultry Health</h3><p>Disease control, vaccination plans and flock management advice for poultry farms.</p><a href="#booking" class="s-link" data-service="Poultry Health">Book now →</a></div>
+      <div class="service reveal d3"><div class="s-ic">🌾</div><h3>Feed & Nutrition</h3><p>Advice on balanced feeding for better milk production, weight gain and overall health.</p><a href="#booking" class="s-link" data-service="Feed & Nutrition Advice">Book now →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section class="why" id="why">
+  <div class="container why-grid">
+    <div class="why-visual reveal left">
+      <span class="big">🩺</span>
+      <div class="exp-badge">Qualified Vet Doctor<small>Pets & Livestock Specialist</small></div>
+    </div>
+    <div class="reveal right">
+      <span class="sec-tag">Why Choose Us</span>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.7rem);color:var(--green-900);line-height:1.2">Trusted Care Your Animals Deserve</h2>
+      <div class="why-list">
+        <div class="why-item"><div class="wi-ic">⚡</div><div><h4>Quick Response</h4><p>Message on WhatsApp and get a fast reply for appointments and emergencies.</p></div></div>
+        <div class="why-item"><div class="wi-ic">🏡</div><div><h4>Doorstep Service</h4><p>Farm and home visits so your animals don't have to travel.</p></div></div>
+        <div class="why-item"><div class="wi-ic">💊</div><div><h4>Proper Diagnosis</h4><p>Careful examination and the right medicine — no guesswork.</p></div></div>
+        <div class="why-item"><div class="wi-ic">🤝</div><div><h4>Fair Charges</h4><p>Honest, affordable fees for farmers and pet owners.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag">How It Works</span>
+      <h2>Book in 4 Easy Steps</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="steps">
+      <div class="step reveal d1"><div class="step-num">1</div><h4>Fill the Form</h4><p>Enter your animal and problem details.</p></div>
+      <div class="step reveal d2"><div class="step-num">2</div><h4>Send on WhatsApp</h4><p>Your booking goes straight to the doctor.</p></div>
+      <div class="step reveal d3"><div class="step-num">3</div><h4>Get Confirmation</h4><p>The doctor confirms the time with you.</p></div>
+      <div class="step reveal d4"><div class="step-num">4</div><h4>Treatment</h4><p>At the clinic or at your farm/home.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Book Appointment</span>
+      <h2>Book Your Vet Doctor Today</h2>
+      <p>Fill in the form — your booking will open directly in WhatsApp, ready to send.</p>
+    </div>
+    <div class="book-wrap">
+      <div class="book-info reveal left">
+        <h3>Contact the Doctor</h3>
+        <p>For emergencies, call or message directly on WhatsApp.</p>
+        <div class="ci"><div class="ci-ic">📱</div><div><small>WhatsApp / Call</small><b>+92 335 2295911</b></div></div>
+        <div class="ci"><div class="ci-ic">🕐</div><div><small>Booking</small><b>Message anytime</b></div></div>
+        <div class="ci"><div class="ci-ic">🚜</div><div><small>Service</small><b>Clinic & Farm Visits</b></div></div>
+        <a href="https://wa.me/923352295911?text=Assalam%20o%20Alaikum%20Doctor%2C%20I%20need%20an%20emergency%20visit." target="_blank" rel="noopener" class="btn btn-wa wa-big">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.700-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.5 0 .2 5.3.2 11.8c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.3-8.4z"/></svg>
+          Emergency WhatsApp
+        </a>
+        <a href="tel:+923352295911" class="btn btn-outline wa-big">📞 Call Now</a>
+      </div>
+
+      <form class="book-form reveal right" id="bookForm" novalidate>
+        <div class="form-grid">
+          <div class="fg"><label for="name">Your Name *</label><input id="name" type="text" placeholder="e.g. Ahmed Khan"><span class="err">Please enter your name</span></div>
+          <div class="fg"><label for="phone">Phone Number *</label><input id="phone" type="tel" placeholder="03XX XXXXXXX"><span class="err">Enter a valid phone number</span></div>
+          <div class="fg"><label for="animal">Animal Type *</label>
+            <select id="animal">
+              <option value="">Select animal</option>
+              <option>Cow</option><option>Buffalo</option><option>Goat</option><option>Sheep</option>
+              <option>Poultry</option><option>Horse / Donkey</option><option>Dog</option><option>Cat</option><option>Bird</option><option>Other</option>
+            </select><span class="err">Please select an animal</span></div>
+          <div class="fg"><label for="service">Service *</label>
+            <select id="service">
+              <option value="">Select service</option>
+              <option>Livestock Treatment</option><option>Vaccination</option><option>Farm Visit</option>
+              <option>Artificial Insemination</option><option>Pregnancy & Delivery</option><option>Deworming</option>
+              <option>Pet Care</option><option>Poultry Health</option><option>Feed & Nutrition Advice</option><option>Emergency</option>
+            </select><span class="err">Please select a service</span></div>
+          <div class="fg"><label for="count">Number of Animals</label><input id="count" type="number" min="1" value="1"></div>
+          <div class="fg"><label for="visit">Visit Type</label>
+            <select id="visit"><option>Clinic Visit</option><option>Farm / Home Visit</option><option>Online Consultation</option></select></div>
+          <div class="fg"><label for="date">Preferred Date *</label><input id="date" type="date"><span class="err">Please choose a date</span></div>
+          <div class="fg"><label for="time">Preferred Time</label><input id="time" type="time"></div>
+          <div class="fg full"><label for="address">Address / Area</label><input id="address" type="text" placeholder="Village, city or area"></div>
+          <div class="fg full"><label for="msg">Problem Details</label><textarea id="msg" placeholder="Describe the symptoms — e.g. fever, not eating, milk reduced…"></textarea></div>
+          <button type="submit" class="btn btn-wa submit-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.5 0 .2 5.3.2 11.8c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.3-8.4z"/></svg>
+            Send Booking on WhatsApp
+          </button>
+          <p class="form-note">🔒 Your details go only to the doctor's WhatsApp.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq reveal"><button class="faq-q">Do you visit farms and homes?<span class="pm">+</span></button><div class="faq-a"><p>Yes. Choose "Farm / Home Visit" in the booking form and add your address — the doctor will confirm the visit time on WhatsApp.</p></div></div>
+      <div class="faq reveal"><button class="faq-q">How do I book an appointment?<span class="pm">+</span></button><div class="faq-a"><p>Fill the booking form and press "Send Booking on WhatsApp". WhatsApp opens with your details already written — just press send.</p></div></div>
+      <div class="faq reveal"><button class="faq-q">What should I do in an emergency?<span class="pm">+</span></button><div class="faq-a"><p>Use the "Emergency WhatsApp" or "Call Now" button to reach the doctor directly at +92 335 2295911.</p></div></div>
+      <div class="faq reveal"><button class="faq-q">Which animals do you treat?<span class="pm">+</span></button><div class="faq-a"><p>Cows, buffaloes, goats, sheep, poultry, horses and donkeys, as well as pets like dogs, cats and birds.</p></div></div>
+      <div class="faq reveal"><button class="faq-q">Can I get advice online?<span class="pm">+</span></button><div class="faq-a"><p>Yes. Choose "Online Consultation" and you can share photos or videos of your animal on WhatsApp for guidance.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="container">
+    <div class="cta-box reveal zoom">
+      <div>
+        <h2>Is your animal unwell?<br>Don't wait — talk to the doctor.</h2>
+        <p>Message now on WhatsApp: +92 335 2295911</p>
+      </div>
+      <a href="https://wa.me/923352295911?text=Assalam%20o%20Alaikum%20Doctor%2C%20I%20need%20veterinary%20help." target="_blank" rel="noopener" class="btn btn-wa">💬 Chat on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a href="#home" class="logo"><div class="logo-icon"><span style="font-size:1.3rem">🐾</span></div>Vet<span>Care</span> Pro</a>
+        <p>Professional veterinary care for livestock and pets — at the clinic or at your doorstep.</p>
+      </div>
+      <div><h5>Quick Links</h5><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#why">Why Us</a></li><li><a href="#booking">Book Now</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h5>Services</h5><ul><li><a href="#services">Livestock Treatment</a></li><li><a href="#services">Vaccination</a></li><li><a href="#services">Farm Visits</a></li><li><a href="#services">Pet Care</a></li></ul></div>
+      <div><h5>Contact</h5><ul>
+        <li><a href="https://wa.me/923352295911" target="_blank" rel="noopener">💬 WhatsApp: +92 335 2295911</a></li>
+        <li><a href="tel:+923352295911">📞 Call: +92 335 2295911</a></li>
+        <li><a href="#booking">📅 Book an appointment</a></li>
+      </ul></div>
+    </div>
+    <div class="copy">© <span id="year"></span> VetCare Pro. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<div class="wa-float">
+  <div class="wa-tip" id="waTip">Need a vet? Chat with us 👋</div>
+  <a href="https://wa.me/923352295911?text=Assalam%20o%20Alaikum%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="wa-btn" aria-label="Chat on WhatsApp">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.5 0 .2 5.3.2 11.8c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.3-8.4z"/></svg>
+  </a>
+</div>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+const WA_NUMBER = '923352295911';
+
+// Preloader
+window.addEventListener('load', () => setTimeout(() => document.getElementById('preloader').classList.add('hide'), 600));
+setTimeout(() => document.getElementById('preloader').classList.add('hide'), 3000);
+
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Header scroll + back to top
+const header = document.getElementById('header'), toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 60);
+  toTop.classList.toggle('show', scrollY > 500);
+});
+toTop.onclick = () => scrollTo({top:0, behavior:'smooth'});
+
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+menuBtn.onclick = () => { menuBtn.classList.toggle('open'); navLinks.classList.toggle('open'); };
+navLinks.querySelectorAll('a').forEach(a => a.onclick = () => { menuBtn.classList.remove('open'); navLinks.classList.remove('open'); });
+
+// Floating paws in hero
+const pawsBox = document.getElementById('paws');
+for (let i = 0; i < 10; i++) {
+  const p = document.createElement('div');
+  p.className = 'paw'; p.textContent = '🐾';
+  p.style.left = Math.random()*100 + '%';
+  p.style.top = (100 + Math.random()*40) + '%';
+  p.style.fontSize = (1.5 + Math.random()*2.5) + 'rem';
+  p.style.animationDuration = (14 + Math.random()*14) + 's';
+  p.style.animationDelay = (-Math.random()*20) + 's';
+  pawsBox.appendChild(p);
+}
+
+// Duplicate marquee for seamless loop
+const mq = document.getElementById('marquee');
+mq.innerHTML += mq.innerHTML;
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); } });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// WhatsApp tooltip pop
+setTimeout(() => { const t = document.getElementById('waTip'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 4500); }, 3500);
+
+// Service "Book now" preselects service
+document.querySelectorAll('.s-link').forEach(l => l.addEventListener('click', () => {
+  document.getElementById('service').value = l.dataset.service;
+}));
+
+// FAQ accordion
+document.querySelectorAll('.faq').forEach(f => {
+  f.querySelector('.faq-q').onclick = () => {
+    const open = f.classList.contains('open');
+    document.querySelectorAll('.faq').forEach(x => { x.classList.remove('open'); x.querySelector('.faq-a').style.maxHeight = null; });
+    if (!open) { f.classList.add('open'); const a = f.querySelector('.faq-a'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  };
+});
+
+// Min date = today
+const dateIn = document.getElementById('date');
+dateIn.min = new Date().toISOString().split('T')[0];
+
+// Toast
+function toast(msg){ const t=document.getElementById('toast'); document.getElementById('toastMsg').textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); }
+
+// Booking form -> WhatsApp
+document.getElementById('bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const $ = id => document.getElementById(id);
+  const checks = [
+    ['name', v => v.trim().length >= 2],
+    ['phone', v => v.replace(/[^\d]/g,'').length >= 10],
+    ['animal', v => v !== ''],
+    ['service', v => v !== ''],
+    ['date', v => v !== '']
+  ];
+  let ok = true;
+  checks.forEach(([id, fn]) => {
+    const valid = fn($(id).value);
+    $(id).closest('.fg').classList.toggle('invalid', !valid);
+    if (!valid) ok = false;
+  });
+  if (!ok) { toast('⚠️ Please fill all required fields'); return; }
+
+  const d = new Date($('date').value);
+  const dateStr = d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+  const lines = [
+    '🐾 *New Vet Appointment Booking*',
+    '',
+    `👤 *Name:* ${$('name').value.trim()}`,
+    `📱 *Phone:* ${$('phone').value.trim()}`,
+    `🐄 *Animal:* ${$('animal').value} (x${$('count').value || 1})`,
+    `🩺 *Service:* ${$('service').value}`,
+    `🏠 *Visit Type:* ${$('visit').value}`,
+    `📅 *Date:* ${dateStr}${$('time').value ? ' at ' + $('time').value : ''}`
+  ];
+  if ($('address').value.trim()) lines.push(`📍 *Address:* ${$('address').value.trim()}`);
+  if ($('msg').value.trim()) lines.push(`📝 *Problem:* ${$('msg').value.trim()}`);
+
+  toast('Opening WhatsApp…');
+  setTimeout(() => window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank'), 600);
+  e.target.reset();
+  $('count').value = 1;
+});
+document.querySelectorAll('.fg input, .fg select').forEach(el => el.addEventListener('input', () => el.closest('.fg').classList.remove('invalid')));
+</script>
+</body>
+</html>
